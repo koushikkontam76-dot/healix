@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Management | MediCare</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .page-content { padding: 30px; }
+        .page-heading { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:25px; }
+        .table-container { overflow-x:auto; background:white; border-radius:12px; padding:20px; }
+        table { width:100%; border-collapse:collapse; min-width:850px; }
+        th, td { padding:14px; text-align:left; border-bottom:1px solid #eee; }
+        th { background:#f4f7fb; }
+        .action-link { margin-right:10px; text-decoration:none; color:#2563eb; }
+        .delete-link { color:#dc2626; }
+        .add-button { background:#2563eb; color:white; padding:11px 18px; border-radius:7px; text-decoration:none; }
+        .empty-message { text-align:center; padding:30px; color:#777; }
+    </style>
+</head>
+<body>
+<div class="page-content">
+    <div class="page-heading">
+        <div>
+            <h1>Patient Management</h1>
+            <p>View and manage registered patients</p>
+        </div>
+        <a th:href="@{/patients/new}" class="add-button">+ Add Patient</a>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Phone</th>
+                <th>Blood Group</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="patient : ${patients}">
+                <td th:text="${patient.id}"></td>
+                <td th:text="${patient.fullName}"></td>
+                <td th:text="${patient.age}"></td>
+                <td th:text="${patient.gender}"></td>
+                <td th:text="${patient.phone}"></td>
+                <td th:text="${patient.bloodGroup}"></td>
+                <td>
+                    <a class="action-link"
+                       th:href="@{/patients/edit/{id}(id=${patient.id})}">Edit</a>
+                    <a class="action-link delete-link"
+                       th:href="@{/patients/delete/{id}(id=${patient.id})}"
+                       onclick="return confirm('Are you sure you want to delete this patient?')">Delete</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(patients)}">
+                <td colspan="7" class="empty-message">No patients registered yet.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p style="margin-top:20px;">
+        <a th:href="@{/}">← Back to Dashboard</a>
+    </p>
+</div>
+</body>
+</html>

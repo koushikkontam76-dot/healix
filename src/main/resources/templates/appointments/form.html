@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | MediCare</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .form-page { max-width:850px; margin:35px auto; padding:30px; background:white; border-radius:12px; }
+        .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+        .form-group { display:flex; flex-direction:column; gap:8px; }
+        .form-group label { font-weight:600; }
+        .form-group input, .form-group select, .form-group textarea {
+            padding:12px; border:1px solid #d1d5db; border-radius:7px; font-size:15px;
+        }
+        .form-group textarea { min-height:90px; resize:vertical; }
+        .form-actions { display:flex; gap:12px; margin-top:25px; }
+        .save-button { background:#2563eb; color:white; border:0; padding:12px 22px; border-radius:7px; cursor:pointer; }
+        .cancel-button { background:#e5e7eb; color:#222; padding:12px 22px; border-radius:7px; text-decoration:none; }
+        @media(max-width:600px) { .form-grid { grid-template-columns:1fr; } .form-page { margin:15px; padding:20px; } }
+    </style>
+</head>
+<body>
+<div class="form-page">
+    <h1 th:text="${appointment.id == null ? 'Book New Appointment' : 'Edit Appointment'}"></h1>
+    <p>Select a patient, doctor, date and time.</p>
+
+    <form th:action="@{/appointments/save}" th:object="${appointment}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Select Patient *</label>
+                <select th:field="*{patient.id}" required>
+                    <option value="">Select patient</option>
+                    <option th:each="patient : ${patients}"
+                            th:value="${patient.id}"
+                            th:text="${patient.fullName}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Select Doctor *</label>
+                <select th:field="*{doctor.id}" required>
+                    <option value="">Select doctor</option>
+                    <option th:each="doctor : ${doctors}"
+                            th:value="${doctor.id}"
+                            th:text="${doctor.fullName + ' - ' + doctor.specialization}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Appointment Date *</label>
+                <input type="date" th:field="*{appointmentDate}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Appointment Time *</label>
+                <input type="time" th:field="*{appointmentTime}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Appointment Status</label>
+                <select th:field="*{status}">
+                    <option value="Scheduled">Scheduled</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="grid-column:1 / -1;">
+                <label>Reason for Visit</label>
+                <textarea th:field="*{reason}" placeholder="Enter reason for appointment"></textarea>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="save-button">Save Appointment</button>
+            <a th:href="@{/appointments}" class="cancel-button">Cancel</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

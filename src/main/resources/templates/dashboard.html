@@ -1,0 +1,602 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healix | Hospital Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        :root {
+            --navy: #142d4b;
+            --blue: #287bd0;
+            --blue-dark: #1e68b5;
+            --page: #f3f6fc;
+            --card: #ffffff;
+            --text: #17304e;
+            --muted: #7d91ad;
+            --line: #e7edf6;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a { text-decoration: none; }
+
+        .mc-layout {
+            min-height: 100vh;
+            display: flex;
+            gap: 0;
+        }
+
+        /* LEFT SIDEBAR */
+        .mc-sidebar {
+            width: 238px;
+            min-width: 238px;
+            min-height: 100vh;
+            padding: 28px 15px 22px;
+            background: var(--navy);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mc-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 0 0 0;
+            margin: 0 0 58px;
+            color: #fff;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .mc-brand-icon {
+            width: 44px;
+            height: 48px;
+            min-width: 44px;
+            border-radius: 9px;
+            background: #ffffff;
+            display: grid;
+            place-items: center;
+        }
+
+        .mc-brand-icon img {
+            display: block;
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .mc-menu-label {
+            margin: 0 10px 15px;
+            color: #9bb4d5;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .mc-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .mc-nav a {
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 12px;
+            border-radius: 8px;
+            color: #edf4ff;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background .2s ease;
+        }
+
+        .mc-nav a:hover,
+        .mc-nav a.active {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        .mc-nav-icon {
+            width: 16px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .mc-sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .mc-sidebar-bottom .mc-menu-label {
+            margin-top: 25px;
+        }
+
+        /* MAIN CONTENT */
+        .mc-main {
+            flex: 1;
+            min-width: 0;
+            padding: 27px 27px 20px;
+        }
+
+        .mc-topbar {
+            height: 88px;
+            padding: 0 25px;
+            background: #fff;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 5px 20px rgba(29, 58, 94, .035);
+        }
+
+        .mc-topbar h1 {
+            margin: 0;
+            color: #172f4c;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .mc-topbar p {
+            margin: 7px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .mc-admin {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mc-admin-avatar {
+            width: 41px;
+            height: 41px;
+            border-radius: 50%;
+            background: #e5efff;
+            color: var(--blue);
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .mc-admin-info strong {
+            display: block;
+            color: #142d4b;
+            font-size: 12px;
+        }
+
+        .mc-admin-info small {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* WELCOME ROW */
+        .mc-welcome {
+            margin: 36px 0 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .mc-welcome h2 {
+            margin: 0;
+            color: #183653;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .mc-welcome p {
+            margin: 9px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .mc-online {
+            padding: 10px 16px;
+            border-radius: 22px;
+            background: #e1f7ef;
+            color: #15966c;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .mc-online i {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            margin-right: 5px;
+            border-radius: 50%;
+            background: #19ae7a;
+            vertical-align: middle;
+        }
+
+        /* STAT CARDS */
+        .mc-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 23px;
+        }
+
+        .mc-stat-card {
+            min-height: 166px;
+            padding: 23px 24px 19px;
+            background: #fff;
+            border-radius: 13px;
+            box-shadow: 0 5px 20px rgba(29, 58, 94, .035);
+        }
+
+        .mc-stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            color: #7188a7;
+            font-size: 13px;
+        }
+
+        .mc-stat-icon {
+            width: 39px;
+            height: 39px;
+            min-width: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .mc-blue { background: #e5f0ff; color: #287bd0; }
+        .mc-green { background: #e1f8ef; color: #13a477; }
+        .mc-orange { background: #fff0df; color: #ed982d; }
+        .mc-purple { background: #f0e9ff; color: #8d65df; }
+
+        .mc-stat-card h2 {
+            margin: 22px 0 10px;
+            color: #17304e;
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .mc-stat-card p {
+            margin: 0;
+            color: #8498b3;
+            font-size: 11px;
+        }
+
+        /* LOWER CONTENT GRID */
+        .mc-content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 2.15fr) minmax(300px, 1fr);
+            gap: 21px;
+        }
+
+        .mc-panel {
+            min-width: 0;
+            min-height: 365px;
+            padding: 25px 24px;
+            background: #fff;
+            border-radius: 13px;
+            box-shadow: 0 5px 20px rgba(29, 58, 94, .035);
+        }
+
+        .mc-panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 19px;
+        }
+
+        .mc-panel-heading h3 {
+            margin: 0;
+            color: #142d4b;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .mc-panel-heading span {
+            color: #8296b1;
+            font-size: 10px;
+        }
+
+        /* RECENT ACTIVITIES */
+        .mc-activity {
+            min-height: 69px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .mc-activity:last-child { border-bottom: 0; }
+
+        .mc-activity-icon {
+            width: 37px;
+            height: 37px;
+            min-width: 37px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .mc-activity-info strong {
+            display: block;
+            color: #172f4c;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .mc-activity-info small {
+            display: block;
+            margin-top: 7px;
+            color: #8296b1;
+            font-size: 10px;
+        }
+
+        /* QUICK ACTIONS */
+        .mc-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mc-action {
+            min-height: 44px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            transition: filter .2s, transform .2s;
+        }
+
+        .mc-action:hover {
+            filter: brightness(.95);
+            transform: translateY(-1px);
+        }
+
+        .mc-action-blue { background: #287bd0; }
+        .mc-action-green { background: #16a477; }
+        .mc-action-orange { background: #ed9a32; }
+
+        .mc-footer {
+            padding: 35px 0 8px;
+            text-align: center;
+            color: #8498b3;
+            font-size: 11px;
+        }
+
+        @media (max-width: 1200px) {
+            .mc-sidebar { width: 210px; min-width: 210px; }
+            .mc-main { padding: 22px; }
+            .mc-stats { gap: 12px; }
+            .mc-stat-card { padding: 19px; }
+            .mc-content-grid { grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); }
+        }
+
+        @media (max-width: 900px) {
+            .mc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .mc-content-grid { grid-template-columns: 1fr; }
+            .mc-panel { min-height: auto; }
+        }
+
+        @media (max-width: 650px) {
+            .mc-layout { display: block; }
+            .mc-sidebar {
+                width: 100%;
+                min-width: 0;
+                min-height: auto;
+                padding: 18px;
+            }
+            .mc-brand { margin-bottom: 22px; }
+            .mc-nav {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .mc-sidebar-bottom { margin-top: 18px; }
+            .mc-sidebar-bottom .mc-menu-label { margin-top: 10px; }
+            .mc-main { padding: 15px; }
+            .mc-topbar { height: auto; min-height: 78px; padding: 16px; }
+            .mc-welcome { margin: 25px 0 18px; align-items: flex-start; }
+            .mc-welcome h2 { font-size: 20px; }
+            .mc-online { padding: 8px 10px; font-size: 10px; }
+            .mc-stats { gap: 10px; }
+            .mc-stat-card { min-height: 145px; padding: 15px; }
+            .mc-stat-top { font-size: 11px; }
+            .mc-stat-card h2 { margin: 18px 0 8px; font-size: 25px; }
+            .mc-panel { padding: 19px 16px; }
+        }
+
+        @media (max-width: 380px) {
+            .mc-admin-info { display: none; }
+            .mc-stat-card { padding: 12px; }
+            .mc-stat-icon { width: 32px; height: 32px; min-width: 32px; }
+            .mc-stat-top { font-size: 10px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="mc-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="mc-sidebar">
+        <div class="mc-brand">
+            <span class="mc-brand-icon" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEIAAABCCAYAAADjVADoAAABmUlEQVR42u2bQRKCMAxFbcbLuOKCLrmgK45Ttw4j2CY/Sam/WyW0r2mSH6DUWuuN4yZEQBAEQRAEQRAEQRAEQRAEgRx3pLHH83X427YuEFu9dlpHQYiuMwC9YJC2wkBoJu05LEBkFgjWOak8ouWG+92xTLLXlsYzoCB6JoBYDDI4d4NARnOULYQdc/pEpjOv1AgHgQ6QqIVv62Kem1x1B9EbJ1neMFINQa2BAOF5LLTel1JZekOIPooyIoSMuDSV1ggB4Z0qj8BGARePyWcdq1D1qRU6++s+/6tRs2itAQVx5SKLBdXsIHqDu3jfYFsXVcbRXqfNcOrmrabD1BpfNIHRmuZDtcbIst2tHxH9gCZddEXCQDZrXbIGEobmCRjCy2QEt8yGYMoaMxwH14IK+XA3MgO5VJYoGJGZp3i+i21ZyLdrPVOvq9bQekaGwi0Rb+e3BryowJgGwrrLEaV5mAyPVJLD9yM0Ev4SossTRrRSTelQ/Vpkhlwvmd90nXW2/wrESINdbIIgCIIgCIIgCIIgCIIgCILwGG+mOQLvX1xCPAAAAABJRU5ErkJggg==" alt="Healix blue heart logo"></span>
+            <span>Healix</span>
+        </div>
+
+        <p class="mc-menu-label">MAIN MENU</p>
+
+        <nav class="mc-nav">
+            <a href="/" class="active"><span class="mc-nav-icon">▦</span>Dashboard</a>
+            <a href="/patients"><span class="mc-nav-icon">♟</span>Patients</a>
+            <a href="/doctors"><span class="mc-nav-icon">⚕</span>Doctors</a>
+            <a href="/appointments"><span class="mc-nav-icon">▣</span>Appointments</a>
+            <a href="#" onclick="return false;"><span class="mc-nav-icon">▤</span>Departments</a>
+            <a href="#" onclick="return false;"><span class="mc-nav-icon">₹</span>Billing</a>
+        </nav>
+
+        <div class="mc-sidebar-bottom">
+            <p class="mc-menu-label">SYSTEM</p>
+            <nav class="mc-nav">
+                <a href="#" onclick="return false;"><span class="mc-nav-icon">⚙</span>Settings</a>
+                <a href="#" onclick="return false;"><span class="mc-nav-icon">↪</span>Logout</a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="mc-main">
+
+        <!-- TOP HEADER -->
+        <header class="mc-topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Hospital Management System</p>
+            </div>
+
+            <div class="mc-admin">
+                <div class="mc-admin-avatar">A</div>
+                <div class="mc-admin-info">
+                    <strong>Administrator</strong>
+                    <small>Hospital Admin</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- WELCOME -->
+        <section class="mc-welcome">
+            <div>
+                <h2>Welcome back, Admin! 👋</h2>
+                <p>Here's what's happening in your hospital today.</p>
+            </div>
+            <div class="mc-online"><i></i>System Online</div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="mc-stats">
+
+            <div class="mc-stat-card">
+                <div class="mc-stat-top">
+                    <span>Total Patients</span>
+                    <span class="mc-stat-icon mc-blue">♟</span>
+                </div>
+                <h2 th:text="${totalPatients}">0</h2>
+                <p>Registered patients</p>
+            </div>
+
+            <div class="mc-stat-card">
+                <div class="mc-stat-top">
+                    <span>Total Doctors</span>
+                    <span class="mc-stat-icon mc-green">⚕</span>
+                </div>
+                <h2 th:text="${totalDoctors}">0</h2>
+                <p>Hospital doctors</p>
+            </div>
+
+            <div class="mc-stat-card">
+                <div class="mc-stat-top">
+                    <span>Total Appointments</span>
+                    <span class="mc-stat-icon mc-orange">▣</span>
+                </div>
+                <h2 th:text="${totalAppointments}">0</h2>
+                <p>Appointments recorded</p>
+            </div>
+
+            <div class="mc-stat-card">
+                <div class="mc-stat-top">
+                    <span>Departments</span>
+                    <span class="mc-stat-icon mc-purple">▤</span>
+                </div>
+                <h2>0</h2>
+                <p>Department module not implemented</p>
+            </div>
+
+        </section>
+
+        <!-- RECENT ACTIVITIES + QUICK ACTIONS -->
+        <section class="mc-content-grid">
+
+            <div class="mc-panel">
+                <div class="mc-panel-heading">
+                    <h3>Recent Activities</h3>
+                    <span>Sample Updates</span>
+                </div>
+
+                <div class="mc-activity">
+                    <span class="mc-activity-icon mc-blue">♟</span>
+                    <div class="mc-activity-info">
+                        <strong>Patient Management</strong>
+                        <small>Manage registered patient records</small>
+                    </div>
+                </div>
+
+                <div class="mc-activity">
+                    <span class="mc-activity-icon mc-green">⚕</span>
+                    <div class="mc-activity-info">
+                        <strong>Doctor Management</strong>
+                        <small>Manage hospital doctor profiles</small>
+                    </div>
+                </div>
+
+                <div class="mc-activity">
+                    <span class="mc-activity-icon mc-orange">▣</span>
+                    <div class="mc-activity-info">
+                        <strong>Appointment Management</strong>
+                        <small>Manage patient appointments</small>
+                    </div>
+                </div>
+
+                <div class="mc-activity">
+                    <span class="mc-activity-icon mc-purple">₹</span>
+                    <div class="mc-activity-info">
+                        <strong>Billing</strong>
+                        <small>Billing module not implemented yet</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mc-panel">
+                <div class="mc-panel-heading">
+                    <h3>Quick Actions</h3>
+                </div>
+
+                <div class="mc-actions">
+                    <a class="mc-action mc-action-blue" href="/patients/new">+ Register Patient</a>
+                    <a class="mc-action mc-action-green" href="/doctors/new">+ Add Doctor</a>
+                    <a class="mc-action mc-action-orange" href="/appointments/new">+ Book Appointment</a>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="mc-footer">
+            © 2026 Healix Hospital Management System. All Rights Reserved.
+        </footer>
+
+    </main>
+</div>
+</body>
+</html>
